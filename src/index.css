@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 50% 96%;
+    --foreground: 188 100% 7%;
+
+    --cream: 38 55% 95%;
+    --cream-deep: 35 45% 90%;
+    --sand: 32 35% 84%;
+
+    --teal: 189 100% 12%;
+    --teal-deep: 190 100% 7%;
+    --seafoam: 102 49% 56%;
+    --seafoam-soft: 102 45% 88%;
+    --gold: 36 83% 56%;
+
+    --card: 38 55% 98%;
+    --card-foreground: 188 100% 7%;
+
+    --popover: 38 55% 98%;
+    --popover-foreground: 188 100% 7%;
+
+    --primary: 189 100% 12%;
+    --primary-foreground: 38 55% 96%;
+
+    --secondary: 102 45% 92%;
+    --secondary-foreground: 189 100% 12%;
+
+    --muted: 36 30% 91%;
+    --muted-foreground: 188 25% 30%;
+
+    --accent: 102 49% 56%;
+    --accent-foreground: 189 100% 10%;
+
+    --destructive: 338 76% 48%;
+    --destructive-foreground: 38 55% 96%;
+
+    --border: 36 30% 86%;
+    --input: 36 30% 86%;
+    --ring: 189 100% 12%;
+
+    --radius: 1rem;
+
+    --gradient-hero: linear-gradient(135deg, hsl(102 45% 90%) 0%, hsl(38 55% 96%) 55%, hsl(35 45% 88%) 100%);
+    --gradient-teal: linear-gradient(135deg, hsl(189 100% 12%) 0%, hsl(190 100% 7%) 100%);
+    --shadow-soft: 0 10px 40px -12px hsl(189 100% 12% / 0.15);
+    --shadow-card: 0 4px 24px -8px hsl(189 100% 12% / 0.10);
+    --shadow-elegant: 0 20px 60px -20px hsl(189 100% 12% / 0.25);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito Sans', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Quicksand', 'Nunito Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full px-5 sm:px-8 lg:w-4/5 lg:px-0;
+  }
+  .container-full {
+    @apply mx-auto w-full px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.18em] text-muted-foreground font-medium;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition hover:opacity-90;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-primary/30 px-6 py-3 text-sm font-medium text-primary transition hover:bg-primary hover:text-primary-foreground;
+  }
+  .card-soft {
+    @apply rounded-3xl bg-card shadow-[var(--shadow-card)];
+  }
+}
+
+
+/* Custom theme scrollbar */
+@layer base {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.85) hsl(var(--cream-deep) / 0.75);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.85) hsl(var(--cream-deep) / 0.75);
+  }
+
+  *::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: hsl(var(--cream-deep) / 0.75);
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--teal-deep)) 100%
+    );
+    border: 3px solid hsl(var(--cream));
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--teal-deep)) 0%,
+      hsl(var(--primary)) 100%
+    );
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: hsl(var(--cream));
+  }
+}
