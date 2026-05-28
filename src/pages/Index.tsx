@@ -179,12 +179,12 @@ const FaqItem = ({ q, a }: { q: string; a: string }) => {
     </div>
   );
 };
-
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Announcement bar */}
-      <div className="bg-primary text-primary-foreground">
+<div className="min-h-screen bg-background text-foreground">
+  <div className="sticky top-0 z-50">
+    {/* Announcement bar */}
+    <div className="bg-primary text-primary-foreground">
         <div className="container-page flex items-center justify-center gap-2 py-2.5 text-center text-xs font-medium sm:text-[13px]">
           <Truck className="h-3.5 w-3.5 shrink-0" />
           <span>
@@ -195,7 +195,7 @@ const Index = () => {
       </div>
 
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-primary/10 bg-background/95 backdrop-blur-md">
+      <header className="border-b border-primary/10 bg-background/95 backdrop-blur-md">
         <nav className="container-full grid h-[4.5rem] grid-cols-[auto_1fr_auto] items-center gap-3 sm:h-20 sm:gap-6">
           {/* Left logo */}
           <a
@@ -266,7 +266,7 @@ const Index = () => {
           </div>
         </nav>
       </header>
-
+    </div>
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-hero">
         <div className="absolute left-0 top-0 h-72 w-72 rounded-full bg-seafoam/40 blur-3xl" />
